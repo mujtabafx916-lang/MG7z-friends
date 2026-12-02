@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أثر الله | مساحتي الشخصية</title>
+    <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#07070a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* إعدادات عامة وتنسيق شريط التمرير */
+        body {
+            background-color: #07070a;
+            color: #f3f4f6;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(168, 85, 247, 0.6);
+        }
+
+        /* تأثير الزجاج اللامع الرصاصي الذي يتحول إلى البنفسجي المتوهج */
+        .glossy-glass-box {
+            position: relative;
+            background: linear-gradient(135deg, rgba(135, 138, 150, 0.22) 0%, rgba(75, 78, 88, 0.12) 50%, rgba(45, 47, 55, 0.2) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
+            border-right: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 
+                0 8px 28px -4px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25),
+                inset 0 -8px 20px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* لمعة الزجاج العلوية */
+        .glossy-glass-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.22),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: left 0.75s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* انعكاس زجاجي علوي ثابت */
+        .glossy-glass-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* التحول السحري من الرصاصي إلى البنفسجي عند التأشير بالماوس */
+        .song-row-group:hover .glossy-glass-box,
+        .glossy-glass-box:hover,
+        .glossy-glass-box.is-playing {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.42) 0%, rgba(126, 34, 206, 0.28) 50%, rgba(88, 28, 135, 0.38) 100%);
+            border-color: rgba(216, 180, 254, 0.75);
+            box-shadow: 
+                0 14px 36px -6px rgba(147, 51, 234, 0.58),
+                0 0 22px rgba(168, 85, 247, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.45),
+                inset 0 -6px 18px rgba(107, 33, 168, 0.4);
+            transform: translateY(-3px) scale(1.025);
+        }
+
+        .song-row-group:hover .glossy-glass-box::before,
+        .glossy-glass-box:hover::before {
+            left: 165%;
+        }
+
+        /* الخطوط الأفقية بجانب الخانات (مستوحاة من الخطوط الحمراء في الرسم التخطيطي) */
+        .accent-track-line {
+            height: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.25) 0%, rgba(244, 63, 94, 0.85) 60%, rgba(225, 29, 72, 0.95) 100%);
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.35);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-row-group:hover .accent-track-line,
+        .is-playing-row .accent-track-line {
+            background: linear-gradient(90deg, rgba(168, 85, 247, 0.45) 0%, rgba(192, 132, 252, 0.95) 55%, rgba(244, 63, 94, 0.9) 100%);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.7);
+            height: 6px;
+        }
+
+        /* التبويبات العلوية المستوحاة من الكتل الثلاث في أعلى الرسم */
+        .nav-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-pill:hover:not(.active-tab) {
+            background: rgba(168, 85, 247, 0.14);
+            border-color: rgba(192, 132, 252, 0.35);
+            color: #f3e8ff;
+            transform: translateY(-1px);
+        }
+
+        .nav-pill.active-tab {
+        /* شريط التقدم والصوت في المشغل */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.15);
+            height: 5px;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e9d5ff;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.9);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+        }
+
+        /* ظهور ناعم للمحتوى */
+        .tab-panel {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-purple-500/40 selection:text-white">
+
+    <!-- إضاءات خلفية خافتة لتعزيز تأثير الزجاج اللامع -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-32 right-1/4 w-96 h-96 bg-purple-700/15 rounded-full blur-[130px]"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-zinc-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute -bottom-32 right-1/3 w-[28rem] h-[28rem] bg-purple-900/20 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-28">
+
+        <!-- شريط التبويبات العلوي (مطابق للرسم التخطيطي: 3 تبويبات فوق خط فاصل) -->
+        <header class="pt-7 pb-6 border-b border-white/10 sticky top-0 z-30 bg-[#07070a]/80 backdrop-blur-xl">
+            <nav class="flex flex-wrap items-center justify-center gap-3 sm:gap-5" aria-label="التنقل الرئيسي">
+                <button 
+                    onclick="switchTab('songs')" 
+                    id="tab-btn-songs"
+                    class="nav-pill active-tab px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer select-none">
+                    <i data-lucide="music" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span>الأغاني</span>
+                </button>
+
+                <button 
+                    onclick="switchTab('friends')" 
+                    id="tab-btn-friends"
+                    class="nav-pill text-zinc-300 px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer select-none">
+                    <i data-lucide="users" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span>أصدقائي المفضلين</span>
+                </button>
+
+                <button 
+                    onclick="switchTab('about')" 
+                    id="tab-btn-about"
+                    class="nav-pill text-zinc-300 px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer select-none">
+                    <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span>عن أثر الله</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- محتوى التبويبات -->
+        <main class="mt-8 sm:mt-10">
+
+            <!-- ==================== التبويب الأول: الأغاني ==================== -->
+            <section id="panel-songs" class="tab-panel">
+                <div class="mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
+                        <span>قائمة أغانيّ المفضلة</span>
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
+                    </h1>
+                    <p class="text-zinc-400 text-sm mt-1.5">الاغاني الي احبها . اغاني شخصية مو ضروري تستنقص منها</p>
+                </div>
+
+                <!-- قائمة صفوف الأغاني (مطابقة لتوزيع المربعات والخطوط في الصورة) -->
+                <div id="songs-list" class="space-y-6">
+                    <!-- يتم توليد الصفوف ديناميكياً عبر JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==================== التبويب الثاني: أصدقائي المفضلين ==================== -->
+            <section id="panel-friends" class="tab-panel hidden">
+                <div class="mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">أصدقائي المفضلين</h2>
+                    <p class="text-zinc-400 text-sm mt-1.5">رفاق الدرب والذكريات الجميلة التي لا تُنسى</p>
+                </div>
+
+                <div id="friends-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- يتم توليد بطاقات الأصدقاء ديناميكياً -->
+                </div>
+            </section>
+
+            <!-- ==================== التبويب الثالث: عن أثر الله ==================== -->
+            <section id="panel-about" class="tab-panel hidden">
+                <div class="glossy-glass-box rounded-3xl p-6 sm:p-10 relative">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 relative z-10">
+                        <!-- صورة / رمز تعريفي زجاجي -->
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-purple-500/40 via-zinc-700/40 to-rose-500/30 border border-white/25 flex items-center justify-center shadow-2xl shrink-0">
+                            <span id="about-avatar" class="text-4xl sm:text-5xl font-black text-white drop-shadow-[0_2px_12px_rgba(168,85,247,0.8)]">أ</span>
+                        </div>
+
+                        <div class="flex-1 text-center md:text-right">
+                            <div>
+                                <span id="about-subtitle" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-200 border border-purple-400/30 mb-2">
+                                    الملف الشخصي
+                                </span>
+                                <h2 id="about-title" class="text-3xl sm:text-4xl font-extrabold text-white">اثرالله</h2>
+                            </div>
+
+                            <!-- عرض النبذة التعريفية -->
+                            <p id="about-bio-text" class="mt-4 text-zinc-200 leading-relaxed text-base sm:text-lg"></p>
+
+                            <!-- الاهتمامات والهوايات -->
+                            <div class="mt-7 pt-6 border-t border-white/10">
+                                <h3 class="text-sm font-bold text-zinc-400 mb-3">اهتماماتي وشغفي</h3>
+                                <div id="about-tags-container" class="flex flex-wrap justify-center md:justify-start gap-2.5">
+                                    <!-- يتم توليد الاهتمامات ديناميكياً -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- عنصر الصوت المخفي لتشغيل ملفات MP3 الحقيقية -->
+    <audio id="html5-audio-player" preload="metadata"></audio>
+
+    <!-- شريط مشغل الموسيقى السفلي المتكامل -->
+    <div id="mini-player" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-3xl z-40 hidden">
+        <div class="glossy-glass-box is-playing rounded-2xl px-4 py-3.5 sm:px-6">
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-5">
+                
+                <!-- معلومات الأغنية الحالية -->
+                <div class="flex items-center gap-3 w-full sm:w-auto min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/30 border border-purple-300/40 flex items-center justify-center shrink-0">
+                        <div id="player-eq" class="flex items-end gap-1 h-5">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </div>
+                    </div>
+                    <div class="truncate flex-1">
+                        <p id="player-title" class="text-sm font-bold text-white truncate">اسم الأغنية</p>
+                        <p id="player-artist" class="text-xs text-purple-200 truncate">اسم الفنان</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم وشريط التقدم -->
+                <div class="flex flex-col items-center gap-1.5 w-full sm:flex-1 max-w-md">
+                    <div class="flex items-center gap-4">
+                        <button onclick="playPrevSong()" title="السابق" class="text-zinc-300 hover:text-white transition cursor-pointer">
+                            <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="togglePlayPauseCurrent()" id="player-play-pause-btn" class="w-9 h-9 rounded-full bg-white text-purple-950 hover:bg-purple-100 flex items-center justify-center shadow-md transition cursor-pointer">
+                            <i data-lucide="pause" class="w-4 h-4 fill-current"></i>
+                        </button>
+                        <button onclick="playNextSong()" title="التالي" class="text-zinc-300 hover:text-white transition cursor-pointer">
+                            <i data-lucide="skip-back" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2.5 w-full text-[11px] text-purple-200 font-medium" dir="ltr">
+                        <span id="current-time-label">0:00</span>
+                        <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1" class="flex-1">
+                        <span id="total-time-label">0:00</span>
+                    </div>
+                </div>
+
+                <!-- التحكم بالصوت والإغلاق -->
+                <div class="hidden sm:flex items-center gap-3 shrink-0">
+                    <div class="flex items-center gap-1.5" dir="ltr">
+                        <i data-lucide="volume-2" class="w-4 h-4 text-purple-200"></i>
+                        <input type="range" id="volume-bar" value="85" min="0" max="100" class="w-20">
+                    </div>
+                    <button onclick="closePlayer()" title="إغلاق المشغل" class="p-1.5 rounded-lg bg-white/10 hover:bg-rose-500/40 text-white transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه أنيقة -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-purple-950/95 border border-purple-400/50 text-white text-sm font-bold shadow-2xl backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-sm">
+    </div>
+
+    <script>
+        /* ============================================================================
+           ⚙️ قسم الإعدادات الشخصية (عدّل هنا فقط لإضافة أغانيك وأصدقائك ومعلوماتك)
+           ============================================================================ */
+
+        // 1️⃣ قائمة أغانيك المفضلة:
+        // - ضع ملفات الأغاني بصيغة MP3 داخل مجلد باسم "songs" بجانب ملف الموقع (مثال: "songs/song1.mp3")
+        // - أو ضع رابطاً مباشراً لملف صوتي من الإنترنت في خانة audioUrl
+        const MY_SONGS = [
+            {
+                title: "ابقَ معي",
+                artist: "ميكي ماتسوبارا",
+                duration: "05:43",
+                audioUrl: "songs/2.mp3", // <-- غيّر هذا المسار لاسم ملف الأغنية عندك
+                coverIcon: "music"
+            },
+            {
+                title: "تقبل كول",
+                artist: "حسين غزال",
+                duration: "04:37",
+                audioUrl: "songs/1.mp3", // <-- ضع ملف song2.mp3 داخل مجلد songs
+                coverIcon: "disc"
+            },
+            {
+                title: "بيدروت",
+                artist: "داسكي",
+                duration: "02:05",
+                audioUrl: "songs/3.mp3", // <-- ضع ملف song3.mp3 داخل مجلد songs
+                coverIcon: "radio"
+            },
+            {
+                title: "راح اختار",
+                artist: "محمد عبدالجبار",
+                duration: "05:08",
+                audioUrl: "songs/4.mp3", // <-- ضع ملف song4.mp3 داخل مجلد songs
+                coverIcon: "headphones"
+            }
+        ];
+
+        // 2️⃣ قائمة أصدقائك المفضلين:
+        const MY_FRIENDS = [
+            {
+                name: "محمد محسن",
+                role: "اسطورة و وفي بأوقات هواية غدروني بيها الا هو",
+                tag: "رفيق عمري",
+                avatarText: "م"
+            },
+            {
+                name: "محمد جابر",
+                role: "واحد معظل (جذب) و كيوت (همين جذب) و زلمة اصلي يحب اصدقائة و ماينطي بيهم",
+                tag: "ابو الجكاير",
+                avatarText: "م"
+            },
+            {
+                name: "علي سعود",
+                role: "صديق عمر و رفيق درب اسطورة بس نرجسي بزيادة",
+                tag: "واحد عراق",
+                avatarText: "ع"
+            },
+            {
+                name: "نوسة",
+                role: "صاحبة المواقف الحلوة مثل شخصيتها",
+                tag: "أخت و صديقة",
+                avatarText: "ن"
+            }
+        ];
+
+        // 3️⃣ معلومات تبويب "عن اثرالله":
+        const ABOUT_INFO = {
+            title: "اثرالله",
+            subtitle: "الملف الشخصي",
+            avatarText: "أ",
+            bio: "مرحباً بك في مساحتي الرقمية الخاصة. هنا أجمع الموسيقى التي تلامس روحي، وأحتفظ بأسماء الأصدقاء الذين يضيفون للحياة معنى أجمل. أؤمن بأن لكل لحن ذكرى، ولكل أثر جميل قصة تبقى.",
+            tags: [
+                { label: "الموسيقى الهادئة", icon: "headphones" },
+                { label: "التصميم العصري", icon: "palette" },
+                { label: "تأملات ليلية", icon: "moon-star" },
+                { label: "القهوة والهدوء", icon: "coffee" }
+            ]
+        };
+
+        /* ============================================================================
+           🚫 نهاية قسم الإعدادات (لا حاجة لتعديل أي شيء أسفل هذا السطر)
+           ============================================================================ */
+
+        let currentSongIndex = -1;
+        let isPlaying = false;
+        const audioEl = document.getElementById('html5-audio-player');
+        const progressBar = document.getElementById('progress-bar');
+        const volumeBar = document.getElementById('volume-bar');
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3400);
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // التبديل بين التبويبات الثلاثة
+        function switchTab(tabName) {
+            const tabs = ['songs', 'friends', 'about'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabName) {
+                    btn.classList.add('active-tab');
+                    btn.classList.remove('text-zinc-300');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('active-tab');
+                    btn.classList.add('text-zinc-300');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // تشغيل أغنية محددة
+        function selectAndPlaySong(index) {
+            const song = MY_SONGS[index];
+            if (!song) return;
+
+            if (currentSongIndex === index) {
+                togglePlayPauseCurrent();
+                return;
+            }
+
+            currentSongIndex = index;
+            document.getElementById('player-title').textContent = song.title;
+            document.getElementById('player-artist').textContent = song.artist;
+            document.getElementById('mini-player').classList.remove('hidden');
+            progressBar.value = 0;
+            document.getElementById('current-time-label').textContent = "0:00";
+            document.getElementById('total-time-label').textContent = song.duration || "0:00";
+
+            if (!song.audioUrl) {
+                isPlaying = false;
+                updatePlayPauseUI();
+                renderSongs();
+                showToast("لم يتم ربط ملف MP3 لهذه الأغنية بعد 🎵");
+                return;
+            }
+
+            audioEl.src = song.audioUrl;
+            audioEl.volume = volumeBar.value / 100;
+            audioEl.play()
+                .then(() => {
+                    isPlaying = true;
+                    updatePlayPauseUI();
+                    renderSongs();
+                })
+                .catch(() => {
+                    isPlaying = false;
+                    updatePlayPauseUI();
+                    renderSongs();
+                    showToast(`ملف الصوت (${song.audioUrl}) غير موجود بعد، أضفه في مجلد songs`);
+                });
+        }
+
+        function togglePlayPauseCurrent() {
+            if (currentSongIndex === -1) return;
+            if (isPlaying) {
+                audioEl.pause();
+                isPlaying = false;
+            } else {
+                audioEl.play()
+                    .then(() => { isPlaying = true; })
+                    .catch(() => {
+                        showToast("تعذر تشغيل الملف الصوتي، تأكد من مسار MP3");
+                    });
+            }
+            updatePlayPauseUI();
+            renderSongs();
+        }
+
+        function playNextSong() {
+            if (MY_SONGS.length === 0) return;
+            const nextIdx = (currentSongIndex + 1) % MY_SONGS.length;
+            selectAndPlaySong(nextIdx);
+        }
+
+        function playPrevSong() {
+            if (MY_SONGS.length === 0) return;
+            const prevIdx = (currentSongIndex - 1 + MY_SONGS.length) % MY_SONGS.length;
+            selectAndPlaySong(prevIdx);
+        }
+
+        function closePlayer() {
+            audioEl.pause();
+            isPlaying = false;
+            currentSongIndex = -1;
+            document.getElementById('mini-player').classList.add('hidden');
+            renderSongs();
+        }
+
+        function updatePlayPauseUI() {
+            const btn = document.getElementById('player-play-pause-btn');
+            const eq = document.getElementById('player-eq');
+            if (isPlaying) {
+                btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i>`;
+                eq.classList.remove('opacity-40');
+            } else {
+                btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i>`;
+                eq.classList.add('opacity-40');
+            }
+            lucide.createIcons();
+        }
+
+        // أحداث مشغل الصوت
+        audioEl.addEventListener('timeupdate', () => {
+            if (audioEl.duration) {
+                const percent = (audioEl.currentTime / audioEl.duration) * 100;
+                progressBar.value = percent;
+                document.getElementById('current-time-label').textContent = formatTime(audioEl.currentTime);
+                document.getElementById('total-time-label').textContent = formatTime(audioEl.duration);
+            }
+        });
+
+        audioEl.addEventListener('ended', () => {
+            playNextSong();
+        });
+
+        progressBar.addEventListener('input', () => {
+            if (audioEl.duration) {
+                audioEl.currentTime = (progressBar.value / 100) * audioEl.duration;
+            }
+        });
+
+        volumeBar.addEventListener('input', () => {
+            audioEl.volume = volumeBar.value / 100;
+        });
+
+        // رسم قائمة الأغاني (المربع الزجاجي اللامع + الخط الممتد بجانبه)
+        function renderSongs() {
+            const container = document.getElementById('songs-list');
+            container.innerHTML = MY_SONGS.map((song, index) => {
+                const active = currentSongIndex === index;
+                return `
+                <div onclick="selectAndPlaySong(${index})" class="song-row-group ${active ? 'is-playing-row' : ''} flex items-center gap-5 sm:gap-8 cursor-pointer group select-none">
+                    
+                    <!-- الخانة الزجاجية اللامعة (تتحول من الرصاصي إلى البنفسجي عند التأشير) -->
+                    <div class="glossy-glass-box ${active ? 'is-playing' : ''} w-24 h-20 sm:w-32 sm:h-24 rounded-2xl shrink-0 flex flex-col items-center justify-center relative">
+                        <div class="relative z-10 flex flex-col items-center justify-center">
+                            ${active && isPlaying ? `
+                                <div class="flex items-end gap-1 h-6 mb-1">
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                    <span class="eq-bar"></span>
+                                </div>
+                                <span class="text-[11px] font-bold text-purple-100">يشتغل الآن</span>
+                            ` : `
+                                <div class="w-10 h-10 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                                    <i data-lucide="${active ? 'pause' : 'play'}" class="w-5 h-5 text-zinc-200 group-hover:text-white fill-current"></i>
+                                </div>
+                                <span class="text-[11px] text-zinc-300 group-hover:text-purple-100 mt-1 font-medium">${song.duration || '03:30'}</span>
+                            `}
+                        </div>
+                    </div>
+
+                    <!-- القسم الجانبي: تفاصيل الأغنية + الخط المتوهج -->
+                    <div class="flex-1 min-w-0 py-1">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="truncate">
+                                <h3 class="text-lg sm:text-xl font-bold text-zinc-100 group-hover:text-purple-300 transition-colors truncate">
+                                    ${song.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-200 transition-colors truncate mt-0.5">
+                                    ${song.artist}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- الخط الأفقي المتوهج -->
+                        <div class="w-full max-w-md accent-track-line"></div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // رسم بطاقات الأصدقاء
+        function renderFriends() {
+            const grid = document.getElementById('friends-grid');
+            grid.innerHTML = MY_FRIENDS.map(friend => `
+                <div class="glossy-glass-box rounded-3xl p-6 group relative">
+                    <div class="relative z-10 flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/10 group-hover:bg-purple-400/30 border border-white/20 flex items-center justify-center text-xl font-extrabold text-white shrink-0 transition-colors">
+                            ${friend.avatarText || friend.name.trim().charAt(0)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <h3 class="text-lg font-bold text-white group-hover:text-purple-200 transition-colors truncate">${friend.name}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                                    ${friend.tag}
+                                </span>
+                            </div>
+                            <p class="text-sm text-zinc-300 mt-2 leading-relaxed">${friend.role}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // رسم معلومات "عن اثرالله"
+        function renderAbout() {
+            document.getElementById('about-title').textContent = ABOUT_INFO.title;
+            document.getElementById('about-subtitle').textContent = ABOUT_INFO.subtitle;
+            document.getElementById('about-avatar').textContent = ABOUT_INFO.avatarText;
+            document.getElementById('about-bio-text').textContent = ABOUT_INFO.bio;
+
+            const tagsContainer = document.getElementById('about-tags-container');
+            tagsContainer.innerHTML = ABOUT_INFO.tags.map(t => `
+                <span class="px-4 py-1.5 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-200 flex items-center gap-2">
+                    <i data-lucide="${t.icon}" class="w-4 h-4 text-purple-400"></i> ${t.label}
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSongs();
+            renderFriends();
+            renderAbout();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
